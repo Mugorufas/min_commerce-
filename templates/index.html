@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Homepage</title>
+</head>
+<body>
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Featured Products</h2>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-md-3">
+        <div class="card mb-4 shadow-sm">
+            <img src="{{ product[7] if product[7] else 'https://via.placeholder.com/150' }}"
+                 class="card-img-top" height="200">
+
+            <div class="card-body">
+                <h5>{{ product[3] }}</h5>
+                <p>KSh {{ product[5] }}</p>
+                <p>Stock: {{ product[6] }}</p>
+
+                <a href="/add_to_cart/{{ product[0] }}" class="btn btn-warning btn-sm">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+</body>
+</html>

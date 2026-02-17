@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>add_product</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add Product</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <input type="text" name="name" class="form-control" placeholder="Product Name" required>
+    </div>
+
+    <div class="mb-3">
+        <input type="number" name="price" class="form-control" placeholder="Price" required>
+    </div>
+
+    <div class="mb-3">
+        <input type="number" name="stock" class="form-control" placeholder="Stock Quantity" required>
+    </div>
+
+    <button class="btn btn-success">Add Product</button>
+</form>
+{% endblock %}
+
+</body>
+</html>

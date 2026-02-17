@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>cart</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+{% for item in cart_items %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>{{ item[1] }}</h5>
+        <p>Price: KSh {{ item[2] }}</p>
+        <p>Quantity: {{ item[3] }}</p>
+        <p>Subtotal: KSh {{ item[2] * item[3] }}</p>
+
+        <form action="/update_cart/{{ item[0] }}" method="POST" class="d-inline">
+            <input type="number" name="quantity" value="{{ item[3] }}" min="1">
+            <button class="btn btn-primary btn-sm">Update</button>
+        </form>
+
+        <a href="/remove_from_cart/{{ item[0] }}" class="btn btn-danger btn-sm">
+            Remove
+        </a>
+    </div>
+</div>
+{% endfor %}
+
+<h4>Total: KSh {{ total }}</h4>
+<a href="/checkout" class="btn btn-success">Proceed to Checkout</a>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+{% endblock %}
+
+</body>
+</html>
